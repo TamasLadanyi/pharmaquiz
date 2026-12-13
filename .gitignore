@@ -1,0 +1,21 @@
+/forraskod/web_service/test
+/forraskod/web_service/.dockerignore
+/forraskod/web_service/db_final_export.sql
+/forraskod/web_service/php_config.php
+/forraskod/web_service/.vscode
+/forraskod/data
+/forraskod/letsencrypt
+/forraskod/docker-compose-cloudflare.yml
+/forraskod/docker-compose-original.yml
+/forraskod/.env
+/forraskod/web_service/PHPMailer
+/forraskod/db_service/db_final.sql
+
+# Visual Studio / Windows Forms
+/forraskod/admin_win_form/.vs/
+/forraskod/admin_win_form/**/bin/
+/forraskod/admin_win_form/**/obj/
+/forraskod/*.user
+/forraskod/*.suo
+/forraskod/*.userosscache
+/forraskod/*.sln.docstates

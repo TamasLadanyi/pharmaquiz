@@ -1,0 +1,78 @@
+services:
+  web:
+    container_name: web
+    build:
+      context: "./web_service"
+      dockerfile: Dockerfile
+    ports:
+      - "8787:80"
+    networks:
+      - webnet
+    depends_on:
+      db:
+        condition: service_healthy
+
+  phpmyadmin:
+    container_name: phpmyadmin
+    image: phpmyadmin/phpmyadmin
+    environment:
+      PMA_HOST: ${PMA_HOST}
+      PMA_USER: ${PMA_USER}
+      PMA_PASSWORD: ${PMA_PASSWORD}
+      PMA_PORT: ${PMA_PORT}
+    ports:
+      - "8282:80"
+    networks:
+      - webnet
+    depends_on:
+      db:
+        condition: service_healthy
+
+  nginx-proxy-manager:
+    container_name: nginx-proxy-manager
+    image: 'jc21/nginx-proxy-manager:2'
+    restart: unless-stopped
+    ports:
+      - '8080:80'     # Publikus HTTP port
+      - '81:81'     # Adminisztrációs webes felület portja
+      - '8443:443'   # Publikus HTTPS port
+    volumes:
+      - ./data:/data
+      - ./letsencrypt:/etc/letsencrypt
+    depends_on:
+      - web
+      - phpmyadmin
+    networks:
+      - webnet
+
+  db:
+    container_name: db
+    build:
+      context: "./db_service"
+      dockerfile: Dockerfile
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+    volumes:
+      - db_data:/var/lib/mysql    # docker volume használata az adatbázis tárolására, nem a konténeren belüli fájlrendszeren
+    networks:
+      - webnet
+    ports:
+      - "3307:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "${healthcheck_user}", "-p${healthcheck_password}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+networks:
+  webnet:
+    name: webnet
+    driver: bridge
+
+volumes:
+  db_data:      # docker volume a db konténer adatainak tárolására
+    name: sajat_db_tarhely
+    external: true   # létre kell hozni a volume-t a compose indítása előtt: docker volume create sajat_db_tarhely

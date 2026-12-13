@@ -1,0 +1,3 @@
+FROM mysql:8.0
+
+COPY ./db_final.sql /docker-entrypoint-initdb.d/

@@ -1,0 +1,695 @@
+<!doctype html>
+<html lang="hu">
+    <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>pharmaquiz</title>
+    <link rel="icon" type="image/x-icon" href="./img/favicon.ico">
+    <link href="./css/stylesheet.css" rel="stylesheet">
+    <script src="./JS_folder/other.js" defer=true></script>
+    <script src="./JS_folder/nav.js" defer=true></script>
+    <script src="./JS_folder/reg.js" defer=true></script>
+    <script src="./JS_folder/log.js" defer=true></script>
+    <script src="./JS_folder/quiz.js" defer=true></script>
+    <script src="./JS_folder/calendar.js" defer=true></script>
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.10/index.global.min.js" defer=true></script>
+    
+    </head>
+
+    <body>
+        
+        <nav class="navbar">
+
+            <div class="main-title">
+                <img src="./img/svgviewer-output-2.svg" alt="logo">
+            </div>
+            <button class="hamburger" id="hamburgerBtn">☰</button>
+                <ul class="nav-links">
+                    <li><a href="#home" id="nav_home">Főoldal</a></li>
+                    <li id="li_login"><a href="#login" id="nav_login">Bejelentkezés</a></li>
+
+                    <li>
+                        <a href="#calendar" id="nav_calendar">Órarend</a>
+                        <!--
+                        <ul class="dropdown-menu">
+                            <li><a href="#calendar-section-one" id="nav_calendar_one">Harmadik</a></li>
+                            <li><a href="#calendar-section-two" id="nav_calendar_two">Negyedik</a></li>
+                            <li><a href="#calendar-section-three" id="nav_calendar_three">Ötödik</a></li>
+                        </ul>
+                        -->
+                    </li>
+                    <li class="dropdown">
+                        <a href="#pharmacology_topics" id="nav_pharmacology">
+                            Gyógyszertan témakörök
+                            <span class="dropdown-arrow">⌄</span>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a href="#topic-1">1. Általános gyógyszertan 1. rész</a></li>
+                            <li><a href="#topic-2">2. Általános gyógyszertan 2. rész</a></li>
+                            <li><a href="#topic-3">3. Antacidumok, peptikus fekély gyógyszerei</a></li>
+                            <li><a href="#topic-4">4. Epe- és májbetegségek gyógyszertana</a></li>
+                            <li><a href="#topic-5">5. Hashajtók, hasmenésgátlók</a></li>
+                            <li><a href="#topic-6">6. Vitaminok, ásványi anyagok</a></li>
+                            <li><a href="#topic-7">7. Fájdalomcsillapítók</a></li>
+                            <li><a href="#topic-8">8. Sedatohypnotikumok, anxiolytikumok</a></li>
+                            <li><a href="#topic-9">9. Metabolikus szindróma I.</a></li>
+                            <li><a href="#topic-10">10. Metabolikus szindróma – szénhidrátanyagcsere</a></li>
+                            <li><a href="#topic-11">11. Metabolikus szindróma III. Hypertonia</a></li>
+                            <li><a href="#topic-12">12. Vízhajtók</a></li>
+                            <li><a href="#topic-13">13. Antibakteriális szerek</a></li>
+                            <li><a href="#topic-14">14. Vérképzésre, véralvadásra ható szerek</a></li>
+                            <li><a href="#topic-15">15. Antianginás szerek, szívelégtelenség</a></li>
+                            <li><a href="#topic-16">16. Antiarritmiás szerek</a></li>
+                            <li><a href="#topic-17">17. Pajzsmirigy hormonok</a></li>
+                            <li><a href="#topic-18">18. Mellékvesekéreg hormonok</a></li>
+                            <li><a href="#topic-19">19. Nemi hormonok</a></li>
+                            <li><a href="#topic-20">20. Az asztma gyógyszeres kezelése</a></li>
+                            <li><a href="#topic-21">21. Antiepileptikumok</a></li>
+                            <li><a href="#topic-22">22. Antidepresszívumok, neuroleptikumok</a></li>
+                            <li><a href="#topic-23">23. Neurodegeneratív megbetegedések</a></li>
+                            <li><a href="#topic-24">24. Szemészeti készítmények</a></li>
+                            <li><a href="#topic-25">25. Gombásodás elleni szerek</a></li>
+                            <li><a href="#topic-26">26. Vírusellenes szerek</a></li>
+                            <li><a href="#topic-27">27. Védőoltások</a></li>
+                            <li><a href="#topic-28">28. A vegetatív idegrendszer gyógyszertana</a></li>
+                            <li><a href="#topic-29">29. A köhögés, meghűlés gyógyszerei</a></li>
+                            <li><a href="#topic-30">30. Bőrgyógyászati készítmények</a></li>
+                            <li><a href="#topic-31">31. Daganatos megbetegedések gyógyszerei</a></li>
+                            <li><a href="#topic-32">32. Urológiai gyógyszerek</a></li>
+                            <li><a href="#topic-33">33. Biológiai gyógyszerek</a></li>
+                        </ul>
+                    </li>
+
+                </ul>
+        </nav>
+
+        <!-- CONTENT -->
+        <div id="content">
+
+            <div class="page" id="home">
+                <div class = "home-content">
+                    <h2>Üdvözlünk a Gyógyszertani Oktató- és Vizsgaportálon!</h2>
+                    <!--<img src="https://images.cdn-files-a.com/ready_uploads/media/8062335/800_637765005bcf6.jpg" class="home-cat">-->
+                    <p style="text-align: justify;">Ez a felület a gyógyszertan tantárgy hatékony elsajátítását, a féléves tananyagok rendszerezését és az önálló felkészülést támogatja. Belépés után azonnal hozzáférhetsz a letölthető jegyzetekhez, a féléves órarendhez, valamint a témakörökre bontott gyakorlófeladatokhoz.</p>
+                    <ul>
+                        <li style=" text-align: justify;">
+                            Minden segédlet egy kattintással letölthető, a felület pedig automatikusan megjelöli a már letöltött anyagokat. (Ez az információ kizárólag a böngésződben tárolódik, szerveroldali nyomkövetés nem történik.)
+                        <li style="margin-top: 10px; text-align: justify;">
+                            Az aktuális órarend a blépés után a felső menüsor Órarend menüpontjára kattintva érhető el.
+                        </li>
+                        <li style="margin-top: 10px; text-align: justify;">
+                            A felületen gyógyszertanból összeállított gyakorló kérdéssorok is elérhetők, amelyek bejelentkezés után bármikor, tét nélkül kitölthetők – így kockázatmentesen felmérheted az aktuális tudásszintedet.
+                        </li>
+                        <li style="margin-top: 10px; text-align: justify;">
+                            Időszakos számonkérés: A meghirdetett vizsgaidőszakokban éles, időkorlátos teszteken adhatsz számot a felkészültségedről.
+                        </li>
+                    </ul>
+                    <p style=" text-align: justify;"> A teljes tartalom eléréséhez kérjük, jelentkezz be a felső menüsorban található Bejelentkezés gombra kattintva! A bejelenkezés 30 percig érvényes!
+                        <br>
+                        Kijelenkezéshez pedig csupán frissítse az oldalt.
+                    </p>
+                </div>
+            </div>
+
+            <div class="page" id="login">
+
+                <div id = "login-container" class = "login-container">
+                    <input type="checkbox" id="flip">
+                        <div id="scene">
+                            <div id="card">
+                                <div class="face front">
+                                    <div class="login">
+                                        <h1>Bejelentkezés</h1>   
+                                        <form id="login_form"> <!-- action="login.php" method="post" -->
+
+                                            <div class="form" >
+                                                <input type="email" autocomplete="email" id="email_log" name="email_log" placeholder=" " required/>
+                                                <label for="email_log">Email</label>
+                                            </div>
+
+                                            <div class="form">
+                                                <input type="password" id="pw_log" name="password_log" placeholder=" " required/>
+                                                <label for="password_log">Jelszó</label>
+                                            </div>
+
+                                            <button type="submit" class="submit-button">Belépés</button>
+                                            <!-- bejelenkezéshez a felugró msg -->
+                                            <div id="log_msg_div" class="log_msg_div">
+                                                <div> 
+                                                    <p id="log_msg" class="log_msg"></p>
+                                                </div> 
+                                                <div>
+                                                    <button type="button" id="onlog_error_btn"></button>
+                                                </div>
+                                            </div>
+                                                                                        
+                                        </form>
+                                    </div>
+                                    <label for="flip" class="flip-hint"> <!-- <label for="flip" class="login flip-hint"> -->
+                                        <h3>Regisztrációhoz kattintson!</h3>
+                                    </label>
+                                </div>
+
+                                <div class="face back">
+                                    <div class="login">
+                                        <h2>Regisztráció</h2>
+                                        <form id="reg_form" class="form" > <!-- action="register.php" method="post" -->
+
+                                            <div>
+                                                <div class="form">
+                                                    <input type="text" autocomplete="family-name" id="last_name_reg" name="last_name" placeholder=" " required/>
+                                                    <label for="last_name">Vezetéknév</label>
+                                                </div>
+                                                <div class="form">
+                                                    <input type="text" autocomplete="given-name" id="first_name_reg" name="first_name" placeholder=" " required/>
+                                                    <label for="first_name">Keresztnév</label>
+                                                </div>
+                                                <div class="form">
+                                                    <input type="text" autocomplete="given-name" id="username_reg" name="username_reg" placeholder=" " required/>
+                                                    <label for="username">Felhasználónév</label>
+                                                </div>
+                                                <div class="form">
+                                                    <input type="email" autocomplete="email" id="email_reg" name="email" placeholder=" " required>
+                                                    <label for="email">Email</label>
+                                                </div>
+                                            </div>
+
+                                            <div>
+                                                <fieldset>
+                                                    <legend>Minimum 4 karakter + 1 speciális</legend>
+                                                    <div class="form">
+                                                        <input type="password" id="pw1_reg" name="pw1" placeholder=" " required>
+                                                        <label for="pw1">Jelszó</label>
+                                                    </div>
+                                                    <div class="form">
+                                                        <input type="password" id="pw2_reg" name="pw2" placeholder=" " required>
+                                                        <label for="pw2">Jelszó megerősítése</label>
+                                                    </div>
+                                                </fieldset>
+                                            
+                                                <div id = btn_reg_msg_div>
+                                                    <button type="submit" class="submit-button">Regisztráció</button>
+                                                    <!-- regisztrációt visszajelző msg box -->
+                                                    <div id="reg_msg_div"> 
+                                                        <p id="reg_msg"></p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            
+                                        </form>
+                                    </div>
+                                    <label for="flip" class="flip-hint"> <!-- <label for="flip" class="login flip-hint"> -->
+                                        <h3 id= "flip-hint-back-h3">Kattints újra a visszafordításhoz!</h3>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                </div>
+
+            </div>
+
+             <!-- 2. állapot: felhasználási feltételek -->
+            <div class="page" id="exam_page">
+                <div id="terms-container">
+                    <h2>Felhasználási feltételek</h2>
+                    <p style="margin-left: 50px; margin-right: 50px; text-align: justify;">   
+                        <span style="font-weight: bold;">Dinamikus kérdés- és válaszgenerálás:</span> A rendszer minden indításkor véletlenszerűen állítja össze a feladatsort egy bővített adatbázisból. Nemcsak a kérdések, hanem a válaszlehetőségek is dinamikusan generálódnak több elmentett opcióból, így minden alkalommal egyedi feladatsort kapsz.
+                        <br>
+                        <span style="font-weight: bold;">Időkorlát és megszakítás:</span> A teszt megkezdése után meghatározott idő áll rendelkezésre a válaszok beküldésére. Amennyiben a határidőn belül nem történik meg a beküldés (vagy kilépsz a felületről), a rendszer automatikusan megszakítja a folyamatot. Ilyenkor a próbálkozás nem minősül sikertelennek, és nem vész el – a rendszer el nem kezdettnek tekinti a tesztet.
+                        <br>
+                        <span style="font-weight: bold;">Azonnali kiértékelés és magyarázat:</span> A válaszok sikeres beküldése után a rendszer levon egyet a rendelkezésre álló próbálkozásaid számából, majd azonnal kiértékeli az eredményt. Hibás válasz esetén részletes szakmai magyarázatot is kapsz, hogy lásd, miért a másik megoldás a helyes
+                    </p>
+                                                           
+                    <div id="timer_container"></div>
+
+                    <div id="exam_period"></div>
+
+                    <button id="start_quiz_btn" class="submit-button">Vizsga megkezdése</button>
+
+                    <div id="quiz_container" style = "display:flex; flex-direction: column;"></div>
+
+                    <dialog id="confirm_pop_up" class="confirm-pop-up">
+                        <form method="dialog">
+                            <p>Biztosan be szeretnéd küldeni a válaszokat?</p>
+                            <div id="confirm_buttons">
+                                <button value="cancel" class="submit-button">Mégse</button>
+                                <button value="confirm" class="submit-button">Beküldés</button>
+                            </div>
+                        </form>
+                    </dialog>
+
+                </div>
+            </div>
+
+            <!-- 3. állapot: kvíz
+            <div id="quiz-section" hidden> 
+                <h2>Regisztrációs kvíz</h2>
+                <p>Ez egy példa a regisztrációs kvízre. Itt tehetnél fel néhány kérdést a felhasználóknak, hogy megbizonyosodj arról, hogy valóban emberek regisztrálnak, és nem automatizált botok.</p>
+            </div> -->
+
+            <div id="calendar" class="page">                
+                <h1>Órarend</h1>
+                <H5>Bejelenkezés után érhető el a tartalom</H5>
+                <button id="calendar_btn" class = "submit-button">Órarend megjelenítése</button>
+                <div id="calendar_div" class = "calendar-div">             
+                    <div id= "calendar_content" class = "calendar-content">
+
+                    </div>
+                </div>            
+            </div>
+            <!--
+            <div id="harmadik_page" class="page">
+                <h1>Harmadik</h1>
+            </div>
+
+            <div id="negyedik_page" class="page">
+                <h1>Negyedik</h1>
+            </div>
+
+            <div id="otodik_page" class="page">
+                <h1>Ötödik</h1>
+            </div>
+            -->
+            <div id="pharmacology_topics" class="page">
+                <div id="flex_container">
+                    <div id = "pharmacology_topics_header">
+                        <h1>Gyógyszertan témakörök</h1>
+                        <div id="cleaner_container">
+                            <h5 style="margin: 0em;"> A letöltött fájloknál a link először áthúzással jelzi a letöltést, majd megjelenik a Letöltve felirat, de az anyagok továbbra is elérhetőek maradnak. A jelzések alaphelyzetbe állításához kattints a jobb oldali gombra (ez kiüríti a böngésző tárhelyét).</h5>
+                        
+                            <button class="cleaner-btn" style="flex-shrink: 0;" id="clear_storage" title="Local storage ürítése">
+                                <img src=".\img\cleaner.svg" alt="Söprű ikon" class="icon" />
+                                <!-- <span class = "number">Takarítás</span> -->
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="downloads-container">
+                        
+                        <div class="flex-card">
+                            <div class="number"><h3> -- 1 -- </h3></div>
+                            <div>
+                                <h4>Általános gyógyszertan 1. rész</h4>
+                                <p>Frissítve: 2023.09.14</p>
+                            </div>
+                            <div class="download-links">
+                                <a href="https://ladagab.hu/01.ppsx">PPT letöltés</a>
+                                <a href="https://ladagab.hu/01.n.pdf">PDF letöltés</a>
+                            </div>
+                        </div>
+
+                        <div class="flex-card">
+                            <div class="number"><h3> -- 2 -- </h3></div>
+                            <div class="title-content">
+                                <h4>Általános gyógyszertan 2. rész</h4>
+                                <p>Frissítve: 2025.06.09</p>
+                            </div>
+                            <div class="download-links">
+                                <a href="https://ladagab.hu/02.ppsx">PPT letöltés</a>
+                                <a href="https://ladagab.hu/02.n.pdf">PDF letöltés</a>
+                            </div>
+                        </div>
+
+                        <div class="flex-card">
+                            <div class="number"><h3> -- 3 -- </h3></div>
+                            <div class="title-content">
+                                <h4>Antacidumok, peptikus fekély gyógyszerei</h4>
+                                <p>Frissítve: 2025.06.09</p>
+                            </div>
+                            <div class="download-links">
+                                <a href="https://ladagab.hu/03.ppsx">PPT letöltés</a>
+                                <a href="https://ladagab.hu/03.n.pdf">PDF letöltés</a>
+                            </div>
+                        </div>
+
+                        <div class="flex-card">
+                            <div class="number"><h3> -- 4 -- </h3></div>
+                            <div class="title-content">
+                                <h4>Epe- és májbetegségek gyógyszertana, enzimkészítmények</h4>
+                                <p>Frissítve: 2025.06.09</p>
+                            </div>
+                            <div class="download-links">
+                                <a href="https://ladagab.hu/04.ppsx">PPT letöltés</a>
+                                <a href="https://ladagab.hu/04.n.pdf">PDF letöltés</a>
+                            </div>
+                        </div>
+
+                        <div class="flex-card">
+                            <div class="number"><h3> -- 5 -- </h3></div>
+                            <div class = "title-content">
+                                <h4>Hashajtók, hasmenés gátlók, bélgyulladás gyógyszerei</h4>
+                                <p>Frissítve: 2025.06.09</p>
+                            </div>
+                            <div class="download-links">
+                                <a href="https://ladagab.hu/05.ppsx">PPT letöltés</a>
+                                <a href="https://ladagab.hu/05.n.pdf">PDF letöltés</a>
+                            </div>
+                        </div>
+
+                        <div class="flex-card">
+                            <div class="number"><h3> -- 6 -- </h3></div>
+                            <div class = "title-content">
+                                <h4>Vitaminok, ásványi anyagok</h4>
+                                <p>Frissítve: -</p>
+                            </div>
+                            <div class="download-links">
+                                <a href="https://ladagab.hu/06.ppsx">PPT letöltés</a>
+                                <a href="https://ladagab.hu/06.n.pdf">PDF letöltés</a>
+                            </div>
+                        </div>
+
+                        <div class="flex-card">
+                            <div class="number"><h3> -- 7 -- </h3></div>
+                            <div class = "title-content">
+                                <h4>Fájdalomcsillapítók</h4>
+                                <p>Frissítve: 2025.07.06</p>
+                            </div>
+                            <div class="download-links">
+                                <a href="https://ladagab.hu/07.ppsx">PPT letöltés</a>
+                                <a href="https://ladagab.hu/07.n.pdf">PDF letöltés</a>
+                            </div>
+                        </div>
+
+                        <div class="flex-card">
+                            <div class="number"><h3> -- 8 -- </h3></div>
+                            <div class = "title-content">
+                                <h4>Sedatohypnotikumok, anxiolytikumok</h4>
+                                <p>Frissítve: 2025.07.22</p>
+                            </div>
+                            <div class="download-links">
+                                <a href="https://ladagab.hu/08.ppsx">PPT letöltés</a>
+                                <a href="https://ladagab.hu/08.n.pdf">PDF letöltés</a>
+                            </div>
+                        </div>
+
+                        <div class="flex-card">
+                            <div class="number"><h3> -- 9 -- </h3></div>
+                            <div class = "title-content">
+                                <h4>Metabolikus szindróma I. Zsíranyagcsere zavarok</h4>
+                                <p>Frissítve: 2026.04.16</p>
+                            </div> 
+                            <div class="download-links">
+                                <a href="https://ladagab.hu/09.ppsx">PPT letöltés</a>
+                                <a href="https://ladagab.hu/09.n.pdf">PDF letöltés</a>
+                            </div>
+                        </div>
+
+                        <div class="flex-card">
+                            <div class="number"><h3> -- 10 -- </h3></div>
+                            <div class = "title-content">
+                                <h4>Metabolikus szindróma II. Szénhidrátanyagcsere</h4>
+                                <p>Frissítve: 2025.07.07</p>
+                            </div>
+                            <div class="download-links">
+                                <a href="https://ladagab.hu/10.ppsx">PPT letöltés</a>
+                                <a href="https://ladagab.hu/10.n.pdf">PDF letöltés</a>
+                            </div>
+                        </div>
+
+                        <div class="flex-card">
+                            <div class="number"><h3> -- 11 -- </h3></div>
+                            <div class = "title-content">
+                                <h4>Metabolikus szindróma III. Hypertonia gyógyszerei</h4>
+                                <p>Frissítve: 2025.07.07</p>
+                            </div>
+                            <div class="download-links">
+                                <a href="https://ladagab.hu/11.ppsx">PPT letöltés</a>
+                                <a href="https://ladagab.hu/11.n.pdf">PDF letöltés</a>
+                            </div>
+                        </div>
+
+                        <div class="flex-card">
+                            <div class="number"><h3> -- 12 -- </h3></div>
+                            <div class = "title-content">
+                                <h4>Vízhajtók</h4>
+                                <p>Frissítve: 2025.07.08</p>
+                            </div>
+                            <div class="download-links">
+                                <a href="https://ladagab.hu/12.ppsx">PPT letöltés</a>
+                                <a href="https://ladagab.hu/12.n.pdf">PDF letöltés</a>
+                            </div>
+                        </div>
+
+                        <div class="flex-card">
+                            <div class="number"><h3> -- 13 -- </h3></div>
+                            <div class = "title-content">
+                                <h4>Antibakteriális szerek</h4>
+                                <p>Frissítve: 2025.07.14</p>
+                            </div>
+                            <div class="download-links">
+                                <a href="https://ladagab.hu/13.ppsx">PPT letöltés</a>
+                                <a href="https://ladagab.hu/13.n.pdf">PDF letöltés</a>
+                            </div>
+                        </div>
+
+                        <div class="flex-card">
+                            <div class="number"><h3> -- 14 -- </h3></div>
+                            <div class = "title-content">
+                                <h4>Vérképzésre, véralvadásra ható szerek</h4>
+                                <p>Frissítve: 2025.07.15</p>
+                            </div>
+                            <div class="download-links">
+                                <a href="https://ladagab.hu/14.ppsx">PPT letöltés</a>
+                                <a href="https://ladagab.hu/14.n.pdf">PDF letöltés</a>
+                            </div>
+                        </div>
+
+                        <div class="flex-card">
+                            <div class="number"><h3> -- 15 -- </h3></div>
+                            <div class = "title-content">
+                                <h4>Antianginás szerek, szívelégtelenség gyógyszerei</h4>
+                                <p>Frissítve: 2025.07.23</p>
+                            </div>
+                            <div class="download-links">
+                                <a href="https://ladagab.hu/15.ppsx">PPT letöltés</a>
+                                <a href="https://ladagab.hu/15.n.pdf">PDF letöltés</a>
+                            </div>
+                        </div>
+
+                        <div class="flex-card">
+                            <div class="number"><h3> -- 16 -- </h3></div>
+                            <div class = "title-content">
+                                <h4>Antiarritmiás szerek</h4>
+                                <p>Frissítve: 2025.07.22</p>
+                            </div>
+                            <div class="download-links">
+                                <a href="https://ladagab.hu/16.ppsx">PPT letöltés</a>
+                                <a href="https://ladagab.hu/16.n.pdf">PDF letöltés</a>
+                            </div>
+                        </div>
+
+                        <div class="flex-card">
+                            <div class="number"><h3> -- 17 -- </h3></div>
+                            <div class = "title-content">
+                                <h4>Hormonok I. Pajzsmirigy hormonok</h4>
+                                <p>Frissítve: 2025.07.29</p>
+                            </div>
+                            <div class="download-links">
+                                <a href="https://ladagab.hu/17.ppsx">PPT letöltés</a>
+                                <a href="https://ladagab.hu/17.n.pdf">PDF letöltés</a>
+                            </div>
+                        </div>
+
+                        <div class="flex-card">
+                            <div class="number"><h3> -- 18 -- </h3></div>
+                            <div class = "title-content">
+                                <h4>Hormonok II. Mellékvesekéreg hormonok</h4>
+                                <p>Frissítve: 2025.07.29</p>
+                            </div>
+                            <div class="download-links">
+                                <a href="https://ladagab.hu/18.ppsx">PPT letöltés</a>
+                                <a href="https://ladagab.hu/18.n.pdf">PDF letöltés</a>
+                            </div>
+                        </div>
+
+                        <div class="flex-card">
+                            <div class="number"><h3> -- 19 -- </h3></div>
+                            <div class = "title-content">
+                                <h4>Hormonok III. Nemi hormonok</h4>
+                                <p>Frissítve: 2025.07.29</p>
+                            </div>
+                            <div class="download-links">
+                                <a href="https://ladagab.hu/19.ppsx">PPT letöltés</a>
+                                <a href="https://ladagab.hu/19.n.pdf">PDF letöltés</a>
+                            </div>
+                        </div>
+
+                        <div class="flex-card">
+                            <div class="number"><h3> -- 20 -- </h3></div>
+                            <div class = "title-content">
+                                <h4>Az asztma gyógyszeres kezelése</h4>
+                                <p>Frissítve: 2025.05.26</p>
+                            </div>
+                            <div class="download-links">
+                                <a href="https://ladagab.hu/20.ppsx">PPT letöltés</a>
+                                <a href="https://ladagab.hu/20.n.pdf">PDF letöltés</a>
+                            </div>
+                        </div>
+
+                        <div class="flex-card">
+                            <div class="number"><h3> -- 21 -- </h3></div>
+                            <div class = "title-content">
+                                <h4>Antiepileptikumok</h4>
+                                <p>Frissítve: 2025.08.05</p>
+                            </div>
+                            <div class="download-links">
+                                <a href="https://ladagab.hu/21.ppsx">PPT letöltés</a>
+                                <a href="https://ladagab.hu/21.n.pdf">PDF letöltés</a>
+                            </div>
+                        </div>
+
+                        <div class="flex-card">
+                            <div class="number"><h3> -- 22 -- </h3></div>
+                            <div class = "title-content">
+                                <h4>Antidepresszívumok, neuroleptikumok</h4>
+                                <p>Frissítve: 2025.08.05</p>
+                            </div>
+                            <div class="download-links">
+                                <a href="https://ladagab.hu/22.ppsx">PPT letöltés</a>
+                                <a href="https://ladagab.hu/22.n.pdf">PDF letöltés</a>
+                            </div>
+                        </div>
+
+                        <div class="flex-card">
+                            <div class="number"><h3> -- 23 -- </h3></div>
+                            <div class = "title-content">
+                                <h4>Neurodegeneratív megbetegedések gyógyszertana</h4>
+                                <p>Frissítve: 2025.08.05</p>
+                            </div>
+                            <div class="download-links">
+                                <a href="https://ladagab.hu/23.ppsx">PPT letöltés</a>
+                                <a href="https://ladagab.hu/23.n.pdf">PDF letöltés</a>
+                            </div>
+                        </div>
+
+                        <div class="flex-card">
+                            <div class="number"><h3> -- 24 -- </h3></div>
+                            <div class = "title-content">
+                                <h4>Szemészeti készítmények</h4>
+                                <p>Frissítve: 2025.09.02</p>
+                            </div>
+                            <div class="download-links">
+                                <a href="https://ladagab.hu/24.ppsx">PPT letöltés</a>
+                                <a href="https://ladagab.hu/24.n.pdf">PDF letöltés</a>
+                            </div>
+                        </div>
+
+                        <div class="flex-card">
+                            <div class="number"><h3> -- 25 -- </h3></div>
+                            <div class = "title-content">
+                                <h4>Gombásodás elleni szerek</h4>
+                                <p>Frissítve: 2025.08.20</p>
+                            </div>
+                            <div class="download-links">
+                                <a href="https://ladagab.hu/25.ppsx">PPT letöltés</a>
+                                <a href="https://ladagab.hu/25.n.pdf">PDF letöltés</a>
+                            </div>
+                        </div>
+
+                        <div class="flex-card">
+                            <div class="number"><h3> -- 26 -- </h3></div>
+                            <div class = "title-content">
+                                <h4>Vírusellenes szerek</h4>
+                                <p>Frissítve: 2025.08.20</p>
+                            </div>
+                            <div class="download-links">
+                                <a href="https://ladagab.hu/26.ppsx">PPT letöltés</a>
+                                <a href="https://ladagab.hu/26.n.pdf">PDF letöltés</a>
+                            </div>
+                        </div>
+
+                        <div class="flex-card">
+                            <div class="number"><h3> -- 27 -- </h3></div>
+                            <div class = "title-content">
+                                <h4>Védőoltások</h4>
+                                <p>Frissítve: 2025.09.02</p>
+                            </div>
+                            <div class="download-links">
+                                <a href="https://ladagab.hu/27.ppsx">PPT letöltés</a>
+                                <a href="https://ladagab.hu/27.n.pdf">PDF letöltés</a>
+                            </div>
+                        </div>
+
+                        <div class="flex-card">
+                            <div class="number"><h3> -- 28 -- </h3></div>
+                            <div class = "title-content">
+                                <h4>A vegetatív idegrendszer gyógyszertana</h4>
+                                <p>Frissítve: 2025.05.20</p>
+                            </div>
+                            <div class="download-links">
+                                <a href="https://ladagab.hu/28.ppsx">PPT letöltés</a>
+                                <a href="https://ladagab.hu/28.n.pdf">PDF letöltés</a>
+                            </div>
+                        </div>
+
+                        <div class="flex-card">
+                            <div class="number"><h3> -- 29 -- </h3></div>
+                            <div class = "title-content">
+                                <h4>A köhögés, meghűlés gyógyszerei</h4>
+                                <p>Frissítve: 2025.06.18</p>
+                            </div>
+                            <div class="download-links">
+                                <a href="https://ladagab.hu/29.ppsx">PPT letöltés</a>
+                                <a href="https://ladagab.hu/29.n.pdf">PDF letöltés</a>
+                            </div>
+                        </div>
+
+                        <div class="flex-card">
+                            <div class="number"><h3> -- 30 -- </h3></div>
+                            <div class = "title-content">
+                                <h4>Bőrgyógyászati készítmények</h4>
+                                <p>Frissítve: 2025.06.25</p>
+                            </div>
+                            <div class="download-links">
+                                <a href="https://ladagab.hu/30.ppsx">PPT letöltés</a>
+                                <a href="https://ladagab.hu/30.n.pdf">PDF letöltés</a>
+                            </div>
+                        </div>
+
+                        <div class="flex-card">
+                            <div class="number"><h3> -- 31 -- </h3></div>
+                            <div class = "title-content">
+                                <h4>Daganatos megbetegedések gyógyszerei</h4>
+                                <p>Frissítve: 2025.06.17</p>
+                            </div>
+                            <div class="download-links">
+                                <a href="https://ladagab.hu/31.ppsx">PPT letöltés</a>
+                                <a href="https://ladagab.hu/31.n.pdf">PDF letöltés</a>
+                            </div>
+                        </div>
+
+                        <div class="flex-card">
+                            <div class="number"><h3> -- 32 -- </h3></div>
+                            <div class = "title-content">
+                                <h4>Urológiai gyógyszerek</h4>
+                                <p>Frissítve: 2025.06.25</p>
+                            </div>
+                            <div class="download-links">
+                                <a href="https://ladagab.hu/32.ppsx">PPT letöltés</a>
+                                <a href="https://ladagab.hu/32.n.pdf">PDF letöltés</a>
+                            </div>
+                        </div>
+
+                        <div class="flex-card">
+                            <div class="number"><h3> -- 33 -- </h3></div>
+                            <div class = "title-content">
+                                <h4>Biológiai gyógyszerek</h4>
+                                <p>Frissítve: 2025.10.16</p>
+                            </div>
+                            <div class="download-links">
+                                <a href="https://ladagab.hu/33.ppsx">PPT letöltés</a>
+                                <a href="https://ladagab.hu/33.n.pdf">PDF letöltés</a>
+                            </div>
+                        </div>   
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer style="display: flex; flex-direction: row; justify-content: space-between; border-top: 10px solid #19B6B0;">
+        <p>Elérhetőség: info@domain.org</p>
+        <p>© 2026 Gyógyszertani Oktató- és Vizsgaportál</p>
+        </footer>
+
+    </body>
+</html>

@@ -1,0 +1,32 @@
+FROM php:8.2-apache
+
+# Szükséges csomagok és PHP kiterjesztések
+RUN apt-get update && apt-get install -y \
+    curl \
+    unzip \
+    git \
+    && docker-php-ext-install mysqli pdo pdo_mysql \
+    && rm -rf /var/lib/apt/lists/*
+
+# Authorization header átengedése a /var/www/html mappára
+RUN printf '<Directory /var/www/html>\n    CGIPassAuth On\n</Directory>\n' > /etc/apache2/conf-available/cgipassauth.conf \
+    && a2enconf cgipassauth
+
+# Composer telepítése a PHPMailerhez
+COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
+
+# Munkakönyvtár beállítása (Apache alapértelmezett gyökere)
+WORKDIR /var/www/html
+
+# FullCalendar JS letöltése és "beleégetése" egy helyi mappába
+RUN mkdir -p /var/www/html/assets/js \
+    && curl -sL https://cdn.jsdelivr.net/npm/fullcalendar@6.1.10/index.global.min.js -o /var/www/html/assets/js/fullcalendar.min.js
+
+# PHPMailer telepítése Composerrel (létrehozza a vendor/ mappát)
+RUN composer require phpmailer/phpmailer
+
+# Saját forráskód bemásolása (a dbpaharm.php nélkül!)
+COPY . /var/www/html/
+
+# Megfelelő jogosultságok beállítása az Apache számára
+RUN chown -R www-data:www-data /var/www/html
